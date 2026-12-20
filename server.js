@@ -1,14 +1,16 @@
 const express = require("express");
 require("dotenv").config();
 const connectDB = require("./database/database");
-const { connect } = require("mongoose");
-
+const bookRoutes = require('./routes/book-routes');
 const app = express();
 
 const PORT = process.env.PORT;
 
 //middleware - parses incoming JSON to JS objects
 app.use(express.json());
+
+//Add the routes by using app.use();
+app.use("/api/books",bookRoutes);
 
 const startServer = async () => {
   try {
