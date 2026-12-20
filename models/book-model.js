@@ -21,10 +21,9 @@ const BookSchema = new mongoose.Schema({
     min: [1000, "Year must be atleast 1000"],
     max: [new Date().getFullYear(), "Year cannot be in the future"],
   },
-  createdAt: {
-    type: Date,
-    default: Date.now,
-  },
-});
+},
+//timestamps will automatically create createdAt and updatedAt fields for us.
+{timestamps: true});
 
+//Book model will be used in controller file to make CRUD operations
 module.exports = mongoose.model("Book", BookSchema);

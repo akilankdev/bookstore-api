@@ -18,13 +18,11 @@ const startServer = async () => {
     await connectDB();
     //start server
     app.listen(PORT, () => {
-      console.log("Server is now running on PORT ", PORT);
+      console.log("Server is now running on", PORT)
+
     });
   } catch (error) {
     console.log("Failed to Start server: ", error);
-    // process.exit(1) Terminates the entire Node.js process with an error exit code.
-    //we dont want the node.js process keep 
-    //running if mongoDB connection or server connection fails.
     process.exit(1);
   }
 };
